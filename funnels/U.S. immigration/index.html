@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>U.S. Immigration Navigator PRO - Where Others Get Stuck, You Move Forward</title>
+    
+    <!-- Preconnect & DNS prefetch for Digistore24 checkout -->
+    <link rel="preconnect" href="https://www.checkout-ds24.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.checkout-ds24.com">
+    <link rel="preconnect" href="https://www.digistore24-scripts.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.digistore24-scripts.com">
+    
+    <!-- Preload the checkout script so it's fetched early, then used when the parser reaches it later -->
+    <link rel="preload" as="script" href="https://www.checkout-ds24.com/service/digistore.js">
+    
+    <!-- Digistore24 Scripts (trusted badge, promo – keep as is) -->
+    <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
+    <script type="text/javascript">
+    digistorePromocode( { "product_id": 625471, "adjust_domain": true } );
+    </script>
+    <!-- End Digistore24 Scripts -->
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #007BFF 0%, #ffffff 100%);
+        }
+        
+        .cta-primary {
+            background-color: #FF4500;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(255, 69, 0, 0.3);
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(255, 69, 0, 0.4);
+        }
+        
+        .cta-blue {
+            background-color: #2563eb;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+        }
+        
+        .cta-blue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(37, 99, 235, 0.4);
+        }
+        
+        .cta-green {
+            background-color: #10b981;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+        
+        .cta-green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(16, 185, 129, 0.4);
+        }
+        
+        .trust-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 10px 0;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .value-card {
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .guarantee-section {
+            background: linear-gradient(135deg, #E0FFE0 0%, #ffffff 100%);
+        }
+        
+        .counter {
+            animation: countUp 1s ease-out;
+        }
+        
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .trust-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .payment-logo-big {
+            height: 56px;
+            width: auto;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-logo-small {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-logo-big:hover,
+        .payment-logo-small:hover {
+            filter: brightness(0.9);
+        }
+        
+        .book-preview-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .book-preview-popup.active {
+            display: flex;
+        }
+
+        .book-preview-content {
+            background: white;
+            width: 100%;
+            max-width: 1000px;
+            height: 85vh;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .book-preview-iframe-wrapper {
+            flex: 1;
+            width: 100%;
+            position: relative;
+            background: #f1f5f9;
+        }
+
+        .book-preview-iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .book-preview-footer {
+            padding: 12px 20px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .book-preview-done-btn {
+            background-color: #2563eb;
+            color: white;
+            font-weight: 600;
+            padding: 8px 28px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .book-preview-done-btn:hover {
+            background-color: #1d4ed8;
+            transform: scale(1.02);
+        }
+
+        .book-preview-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .ssl-badge {
+            font-size: 0.75rem;
+            padding-top: 4px;
+        }
+        
+        .ssl-badge i {
+            font-size: 0.9em;
+            margin-right: 4px;
+        }
+
+        /* Checkout Popup Styles */
+        .checkout-popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .checkout-popup-overlay.active {
+            display: flex;
+        }
+        .checkout-popup-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .checkout-popup-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #333;
+            z-index: 10;
+        }
+
+        @media (max-width: 640px) {
+            .book-preview-content {
+                height: 70vh;
+            }
+            .payment-logo-big {
+                height: 44px;
+            }
+            .payment-logo-small {
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+    <!-- Digistore24 Trust Badge -->
+    <!-- Begin of Digistore24 Trusted Badge Code -->
+    <script type="text/javascript" src="https://www.digistore24.com/trusted-badge/39913/3vTmVoSYTlXck0g/salespage"></script>
+    <!-- End of Digistore24 Trusted Badge Code -->
+
+    <!-- Hero Section -->
+    <section class="trust-section pt-12 pb-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <div class="bg-green-100 text-green-800 font-semibold py-2 px-4 rounded-full inline-flex items-center text-sm mb-6">
+                        <i class="fas fa-shield-alt mr-2"></i>Trusted by 2,847+ Immigrant Families
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-8">
+                        U.S. Immigration Navigator PRO<br>
+                        <span class="text-blue-800 text-3xl md:text-4xl">Get Your Immigration Case Approved - Without $10K+ Lawyer Fees or Deportation Fear</span>
+                    </h1>
+                    <div class="text-lg mb-8 space-y-4">
+                        <p>After sinking $18,000 into legal fees and battling for 3 long years, I went from a deportation notice staring me in the face to finally securing permanent residency.</p>
+                        <p>It wasn't luck; it was learning what to say in those high-stakes interviews, when to file that critical paperwork, and how to dodge the irreversible mistakes that derail so many.</p>
+                    </div>
+                    
+                    <div class="mb-8 space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                            <div>
+                                <span class="font-bold">Avoid $10K+ Legal Mistakes</span>
+                                <p class="text-sm text-gray-600">Step-by-step guidance from real experience</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                            <div>
+                                <span class="font-bold">Fast-Track Your Approval</span>
+                                <p class="textsm text-gray-600">Proven strategies used by 2,847+ cases</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                            <div>
+                                <span class="font-bold">Beat Deportation Fear</span>
+                                <p class="text-sm text-gray-600">Created by someone who won against the odds</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:hidden mb-8">
+                        <div class="relative">
+                            <img src="https://i.ibb.co/1tq6W8Jr/Immigrant-family-png.jpg" alt="Immigrant family smiling" class="rounded-xl shadow-2xl w-full">
+                        </div>
+                    </div>
+                    
+                    <p class="italic text-gray-600 mb-8">Join 2,847+ immigrants who used our battle-tested system to navigate complex U.S. immigration successfully - even if you've been denied before</p>
+                    
+                    <div class="text-center mb-6">
+                        <div class="mb-3">
+                            <span class="inline-block bg-green-100 text-green-800 font-bold py-1 px-3 rounded-full text-sm">
+                                Save $10,000+ in Fees
+                            </span>
+                        </div>
+                        <a href="https://www.checkout-ds24.com/product/625471" class="cta-primary font-bold py-4 px-8 rounded-lg text-center inline-block text-xl">
+                            REDUCE THE UNCERTAINTY – $47
+                        </a>
+                        <div class="flex items-center justify-center mt-4">
+                            <div class="bg-white rounded-lg p-2 inline-flex items-center justify-center gap-4 shadow-sm">
+                                <img src="images/gpay.svg" alt="Google Pay" class="payment-logo-big">
+                                <img src="images/mastercard.svg" alt="Mastercard" class="payment-logo-big">
+                                <img src="images/visa.svg" alt="Visa" class="payment-logo-big">
+                                <img src="images/paypal.svg" alt="PayPal" class="payment-logo-small">
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-600">100% risk Free - 60 day money back policy.</p>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 text-center mt-6">
+                        <p class="text-sm font-medium text-blue-800">
+                            <i class="fas fa-exclamation-circle mr-2"></i>
+                            <strong>You are safe here:</strong> We are not a <em>notario</em>. Our resources are latest and validated.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center hidden md:block">
+                    <div class="relative">
+                        <img src="https://i.ibb.co/1tq6W8Jr/Immigrant-family-png.jpg" alt="Immigrant family smiling" class="rounded-xl shadow-2xl w-full max-w-md">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Preview Section -->
+    <section class="py-12 px-4 bg-gray-50 border-t border-b border-gray-200">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6">📖 Book Preview</h2>
+            <p class="text-gray-600 mb-6">Take a look inside before you buy</p>
+            <button onclick="openBookPreview()" class="cta-blue font-bold py-3 px-8 rounded-lg inline-flex items-center gap-2">
+                <i class="fas fa-book-open"></i>Preview Book
+            </button>
+            <p class="text-center text-gray-500 mt-4 text-sm">Click to flip through the book's preview — you'll have an idea what's inside</p>
+        </div>
+    </section>
+
+    <!-- Book Preview Popup -->
+    <div id="bookPreviewPopup" class="book-preview-popup" onclick="closeBookPreview(event)">
+        <div class="book-preview-content" onclick="event.stopPropagation()">
+            <button class="book-preview-close" onclick="closeBookPreview()"><i class="fas fa-times text-gray-700"></i></button>
+            <div class="book-preview-iframe-wrapper">
+                <iframe src="https://simplebooklet.com/embed.php?wpKey=3LInLL2v46mTMTDTDq3u2P&source=embed" 
+                        allowfullscreen 
+                        loading="lazy"
+                        title="Book Preview"
+                        style="border:0; width:100%; height:100%;"></iframe>
+            </div>
+            <div class="book-preview-footer">
+                <button class="book-preview-done-btn" onclick="closeBookPreview()"><i class="fas fa-check-circle"></i> Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Validated Section -->
+    <section class="py-8 bg-white border-t border-b border-gray-200">
+        <div class="container mx-auto max-w-6xl px-4">
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                <p class="text-sm text-gray-600 font-medium">Resources validated by strategies from:</p>
+                <div class="flex flex-wrap justify-center gap-4 items-center">
+                    <div class="bg-gray-100 px-4 py-2 rounded-full text-xs font-semibold text-gray-700 flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>American Immigration Council
+                    </div>
+                    <div class="bg-gray-100 px-4 py-2 rounded-full text-xs font-semibold text-gray-700 flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>National Immigration Law Center
+                    </div>
+                    <div class="bg-gray-100 px-4 py-2 rounded-full text-xs font-semibold text-gray-700 flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>U.S. Citizenship and Immigration Services
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Agitation Section -->
+    <section class="py-20 bg-white px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">The <span class="text-red-600">Nightmare</span> You Don't Have to Live Through</h2>
+            
+            <div class="space-y-6 mb-10">
+                <p>That pervasive sense of not belonging. The chronic fear, instability and trauma of not knowing what comes next.</p>
+                <p>58% of families in mixed-status households worry daily about deportation. 44% are scared to drive a car. 38% fear going to work. This isn't just paperwork—it's your life, your family, your future.</p>
+                <p>I've been there—the sleepless nights worrying about my status, the frustration of a system designed to confuse, the gut-wrenching fear that a single mistake could separate me from everything I love.</p>
+                <p>And the costs? Legal fees piling up to $10,000+, time lost from work, emotional toll on your loved ones. Why does it have to be this hard?</p>
+                <p>Official sites overwhelm you with jargon, lawyers charge by the hour for basics you could handle, and scams lurk everywhere. If you're like me back then, you're thinking: "How do I even start without screwing it up?"</p>
+            </div>
+            
+            <div class="space-y-4 mb-12">
+                <div class="flex items-start">
+                    <span class="text-red-500 mr-3 text-xl">⚠️</span>
+                    <span class="font-medium">The asylum backlog is over 1.9 million cases—imagine waiting in limbo while life passes by.</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-red-500 mr-3 text-xl">⚠️</span>
+                    <span class="font-medium">Family-based petitions taking 35+ months, forcing families to live apart for years.</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-red-500 mr-3 text-xl">⚠️</span>
+                    <span class="font-medium">Scams and bad advice draining your wallet, with no recourse when things go wrong.</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-red-500 mr-3 text-xl">⚠️</span>
+                    <span class="font-medium">Emotional burnout from the constant fear, leaving you more anxious than before.</span>
+                </div>
+            </div>
+            
+            <div class="bg-blue-50 p-6 rounded-lg mb-8">
+                <h3 class="font-bold text-blue-800 text-lg mb-3">Local Backlogs Are Even Worse</h3>
+                <p class="text-blue-700">If you're applying in Miami, New York, or Houston, you face some of the longest backlogs. We know because we're in your community and understand these specific challenges.</p>
+            </div>
+            
+            <div class="text-center">
+                <a href="https://www.checkout-ds24.com/product/625471" class="cta-primary font-bold py-4 px-8 rounded-lg text-center inline-block">
+                    Claim my Safety & Clarity
+                </a>
+                <p class="mt-3 text-gray-600">Turn Fear into Forward Motion - 100% risk Free</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explainer Video Section -->
+    <section class="py-20 bg-gray-100 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-6">The Hidden Agenda Behind America's Immigration Laws</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">The public narrative is designed to confuse and divide. As a part of our commitment to transparency, we want you to see the real story behind the red tape. Watch this quick analysis.</p>
+            
+            <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg overflow-hidden shadow-xl">
+                <iframe src="https://www.youtube.com/embed/SCwYpSZQXl8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-64 md:h-96"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Hear from Our Community:</h2>
+            
+            <div class="testimonial-carousel mb-12">
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/yBMfDX9m/Young-man.jpg" alt="Gabriel Torres" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Gabriel Torres</p>
+                            <p class="text-sm text-gray-500">TPS holder, ride-share driver • 1 week ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Every lawyer I asked wanted thousands of dollars, but this resource gave me the clarity to file my renewal on my own. It literally saved me months of stress and big money."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/S4BVWZjR/images-17.jpg" alt="Ekaterina Morozova" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Ekaterina Morozova</p>
+                            <p class="text-sm text-gray-500">Awaiting VAWA petition decision • 2 months ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"The way the guide broke things down gave me peace of mind. I used to cry every night, but now I know which documents to gather and what comes next."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/B2GpQQr3/images-13.jpg" alt="David Karapetyan" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">David Karapetyan</p>
+                            <p class="text-sm text-gray-500">Refugee, warehouse worker • 6 days ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"I joined the online community after listening to the podcast. It feels amazing not to feel alone anymore. The conversations are healing and practical at the same time."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/j9pn706m/images-16.jpg" alt="Sofia Dimitriou" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Sofia Dimitriou</p>
+                            <p class="text-sm text-gray-500">Adjustment of status applicant • 2 weeks ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Preparing for the medical exam was confusing until I read this guide. Step by step, everything made sense. I walked into the appointment prepared, with zero stress."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/tMSdGnL7/images-20.jpg" alt="Jorge Alvarez" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Jorge Alvarez</p>
+                            <p class="text-sm text-gray-500">Work permit applicant • 1 month ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"I had no idea I qualified for work authorization until I watched the video walkthrough on the resource website. Now I'm working legally and sending money home."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/Y4P6RKRF/images-11.jpg" alt="Nargis Rahimi" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Nargis Rahimi</p>
+                            <p class="text-sm text-gray-500">Mother, asylum pending • 3 days ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"The host on the podcast talks like a real person, not like a lawyer talking down to you. I finally understood my options instead of feeling ashamed for asking questions."</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-red-600 font-bold text-xl mb-4 counter">142 People Bought Today</p>
+                <a href="https://www.checkout-ds24.com/product/625471" class="cta-primary font-bold py-4 px-8 rounded-lg text-center inline-block">
+                    Join the Community - $47
+                </a>
+                <p class="mt-3 text-gray-600">Become a Success Story, not a Statistic</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You'll Get Inside Section -->
+    <section id="whats-inside" class="py-20 bg-blue-50 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Here's Exactly What You'll Get – No Surprises, Just Results</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">I'm handing you everything I used to win my case, plus extras to make it even easier for you. Think of this as your all-in-one toolkit—practical, updated, and built for action.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="value-card bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-800">The Core Guide (140+ Pages)</h3>
+                    <p class="text-gray-600 mb-4">Plain-English steps, unwritten rules, timelines, and pitfalls for asylum, status adjustment, DACA, and more. Your roadmap from day one.</p>
+                    <div class="text-right">
+                        <span class="text-2xl font-bold">$199 Value</span>
+                    </div>
+                </div>
+                
+                <div class="value-card bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-800">Exclusive Podcast Episode</h3>
+                    <p class="text-gray-600 mb-4">A deep analysis & discussion on Immigration in the U.S - recorded exclusively for you. This isn't just a discussion - it's a strategic look at what's really happening and how it affects you.</p>
+                    <div class="text-right">
+                        <span class="text-2xl font-bold">$97 Value</span>
+                    </div>
+                </div>
+                
+                <div class="value-card bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-800">Resource Website Access</h3>
+                    <p class="text-gray-600 mb-4">Private portal with constantly updated official resources, useful tools, and community support. Includes templates for important documents and step-by-step checklists to keep you organized.</p>
+                    <div class="text-right">
+                        <span class="text-2xl font-bold">$79 Value</span>
+                    </div>
+                </div>
+                
+                <div class="value-card bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-800">Community Support Network</h3>
+                    <p class="text-gray-600 mb-4">Connect with others going through similar experiences. Our private community provides emotional support, practical advice, and a safe space to share concerns and victories.</p>
+                    <div class="text-right">
+                        <span class="text-2xl font-bold">$149 Value</span>
+                    </div>
+                </div>
+                
+                <div class="value-card bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-800">Ebooks & Official Materials FREE</h3>
+                    <p class="text-gray-600 mb-4">You'll get 3 ebooks along with official PDFs to navigate this broken system.</p>
+                    <div class="text-right">
+                        <span class="text-2xl font-bold">$75 Value</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-xl shadow-md text-center max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4">Total Value: <span class="line-through text-gray-500">$599</span></h3>
+                <p class="text-gray-600 mb-6">But today, you get everything for just one payment of:</p>
+                <div class="mb-4">
+                    <span class="inline-block bg-green-100 text-green-800 font-bold py-1 px-3 rounded-full text-sm">
+                        Save $10,000+ Legal Fees
+                    </span>
+                </div>
+                <div class="text-center mb-4">
+                    <a href="https://www.checkout-ds24.com/product/625471" class="cta-blue font-bold py-4 px-8 rounded-lg text-center inline-block">
+                        Claim It All Now – $47 One-Time
+                    </a>
+                </div>
+                <div class="flex items-center justify-center gap-4 mb-4">
+                    <img src="images/gpay.svg" alt="Google Pay" class="payment-logo-big">
+                    <img src="images/mastercard.svg" alt="Mastercard" class="payment-logo-big">
+                    <img src="images/visa.svg" alt="Visa" class="payment-logo-big">
+                    <img src="images/paypal.svg" alt="PayPal" class="payment-logo-small">
+                </div>
+                <p class="text-gray-600">Instant Download + Portal Access</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why This Works Section -->
+    <section class="py-20 bg-white px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-6">Why This Isn't Just Another Guide – It's Your Edge</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">Built from my lived hell—translated into checklists that work. For high-anxiety moments, it's long-form answers with quick videos. Structured for your next micro-step, so you feel progress immediately.</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Designed by Experience</h3>
+                    <p class="text-gray-600">Created by someone who's been deported-threatened and won.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Multiple Learning Styles</h3>
+                    <p class="text-gray-600">Meets your preference—read, listen, or discuss.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-orange-500 text-4xl mb-4">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Instant Action</h3>
+                    <p class="text-gray-600">Know exactly "what to do next" in under an hour.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing & Bonuses Section -->
+    <section id="pricing" class="py-20 guarantee-section px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Your No-Brainer Deal – Massive Value, Tiny Price</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Total real value? over $599. But right now, for you, it's $47—one-time. Why the discount? Launch window to help more folks fast (ends soon—verifiable).</p>
+            
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden max-w-md mx-auto">
+                <div class="p-8">
+                    <div class="text-center mb-6">
+                        <span class="text-gray-500 line-through text-xl">Regular $599</span>
+                        <span class="text-4xl font-bold text-blue-800 block mt-2">Today $47</span>
+                        <span class="text-green-600 font-bold">Save 92%</span>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>The Core Guide (140+ Pages PDF)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Exclusive Podcast Episode</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Resource Website Access</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Community Support Network</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>3 Free eBooks & Official Materials</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="text-center mb-6">
+                        <a href="https://www.checkout-ds24.com/product/625471" class="cta-blue font-bold py-4 px-8 rounded-lg text-center inline-block w-full">
+                            SECURE MY SPOT & BONUSES – $47 INSTANTLY
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <div class="flex items-center justify-center mb-2 gap-4">
+                            <img src="images/gpay.svg" alt="Google Pay" class="payment-logo-big">
+                            <img src="images/mastercard.svg" alt="Mastercard" class="payment-logo-big">
+                            <img src="images/visa.svg" alt="Visa" class="payment-logo-big">
+                            <img src="images/paypal.svg" alt="PayPal" class="payment-logo-small">
+                        </div>
+                        <p class="ssl-badge text-xs text-green-600 font-medium flex items-center justify-center">
+                            <i class="fas fa-lock"></i> Bank Level Protection: 256-bit SSL Encryption
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-green-100 text-green-800 p-6 text-center">
+                    <div class="flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-2xl mr-3"></i>
+                        <p class="font-bold">
+                            100% Risk FREE 60-Day Money-Back Guarantee
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-red-600 font-bold mt-6 counter">142 People Bought Today</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-2xl font-bold text-center mb-16">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>Is this legal advice?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-3 text-gray-600 hidden">
+                        <p>No, this is not legal advice. This guide contains practical information based on my personal experience navigating the U.S. immigration system. While I've consulted with immigration attorneys to ensure accuracy, you should always consult with a qualified immigration lawyer for your specific case. Think of this as the "what to expect" guide you'd get from a friend who's been through the process.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>How is this different from free online resources?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-3 text-gray-600 hidden">
+                        <p>Most free resources are either overly simplistic or written in confusing legal jargon. This guide cuts through the complexity with clear, actionable advice from someone who's actually been through the system. You'll get real-world strategies, not just theoretical information. Plus, our community support and constantly updated resources ensure you're never navigating this alone.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>Immigration policy changes all the time. Will this guide quickly become outdated?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-3 text-gray-600 hidden">
+                        <p>No. While policies shift, the core strategies for protecting your rights, preparing for emergencies, and understanding the system's tactics are timeless. This guide focuses on equipping you for any shift, not just the current ones.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>I'm worried about my family if something happens to me. Does this guide cover that?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-3 text-gray-600 hidden">
+                        <p>This guide hammers on it. We lay out concrete steps for protecting your loved ones, your assets, and even your digital life. It's about empowering you to build a robust family survival plan.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>I've heard about so many immigration scams. How can I avoid them, and does this guide help?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-3 text-gray-600 hidden">
+                        <p>Absolutely. We dedicate a full section to exposing common scams, from fake lawyers to online tricksters, and tell you how to spot them and where to report them. This guide is your shield against exploitation.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <button class="flex justify-between items-center w-full text-left font-bold text-lg">
+                        <span>How do I access the materials after purchasing?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="mt-3 text-gray-600 hidden">
+                        <p>Immediately after completing your secure payment, you'll receive an email with download links for all materials. The guide is in PDF format (readable on any device), the podcast is in MP3 format, and you'll get instant access to our private resource website and community support network. You can access everything on your computer, phone, or tablet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Solutions Section -->
+    <section id="stories" class="py-20 bg-gray-100 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Real Solutions, Real Results</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">These are people I helped turn their fear into forward motion. Scroll through their stories.</p>
+            
+            <div class="testimonial-carousel mb-12">
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/fYPnRgz8/images-9.jpg" alt="Mariam Haddad" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Mariam Haddad</p>
+                            <p class="text-sm text-gray-500">Asylum applicant, single mother • 2 weeks ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"This guide explained things I never understood, even after months of searching online. The timelines and action steps gave me clarity. I don't feel as lost anymore."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/xqB9ZVBR/images-18.jpg" alt="Alejandro Rojas" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Alejandro Rojas</p>
+                            <p class="text-sm text-gray-500">Green card applicant, construction worker • 1 month ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"The resource website helped me prepare my evidence in a way my attorney said made a huge difference. I saved time and felt in control of the process for the first time."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/4GFGPY5/images-6.jpg" alt="Natasha Ivanova" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Natasha Ivanova</p>
+                            <p class="text-sm text-gray-500">Student on F-1 visa • 5 days ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"Listening to the podcast on visa renewals gave me practical tips I used the same day. It felt like getting advice from a trusted friend who understands exactly what we go through."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/VW8frsKJ/images-15.jpg" alt="Rohim Khan" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Rohim Khan</p>
+                            <p class="text-sm text-gray-500">Undocumented worker, father of three • 3 weeks ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"When ICE showed up on our street, I remembered exactly what the guide said about our rights. I stayed calm, didn't open the door, and avoided a huge problem. I'll never forget that night."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://i.ibb.co/RpTcZf0X/images-8.jpg" alt="Leila Amini" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <p class="font-bold">Leila Amini</p>
+                            <p class="text-sm text-gray-500">Asylum seeker • 4 days ago</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"The podcast episode about asylum interviews was so helpful. I listened on the bus, and when my appointment came, I felt confident answering the officer's questions."</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20 bg-gradient-to-r from-blue-900 to-purple-900 text-white">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-3xl font-bold mb-8">Don't Navigate the Immigration System Blindfolded</h2>
+            <p class="text-lg mb-10 max-w-2xl mx-auto">
+                The difference between staying in the country and being deported often comes down to having the right information at the right time. Don't leave your future to chance.
+            </p>
+            <div class="mb-6">
+                <a href="https://www.checkout-ds24.com/product/625471" class="bg-teal-500 hover:bg-teal-600 font-bold py-4 px-8 rounded-lg text-center inline-block transition-all duration-300 transform hover:scale-105">
+                    PROCEED SECURELY - $47
+                </a>
+            </div>
+            <div class="flex items-center justify-center">
+                <i class="fas fa-shield-alt text-yellow-400 mr-2"></i>
+                <p>60-Day Money Back Guarantee</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digistore24 multi-step order form loader (placed exactly as in original to ensure proper initialization) -->
+    <script src="https://www.checkout-ds24.com/service/digistore.js"></script>
+
+    <!-- Checkout Popup Overlay – moved to the very end so the embed code remains unchanged -->
+    <div id="checkoutPopupOverlay" class="checkout-popup-overlay">
+        <div class="checkout-popup-content">
+            <button class="checkout-popup-close" onclick="closeCheckoutPopup()">&times;</button>
+            <!-- Begin of digistore multi-step order box code (unchanged) -->
+            <script src="https://www.checkout-ds24.com/service/digistore.js"></script>
+            <my-order-form product-id="625471" order-form-id="242195" base-url="https://www.checkout-ds24.com"></my-order-form>
+            <!-- End of digistore multi-step order box code -->
+        </div>
+    </div>
+
+    <script>
+        // FAQ toggle
+        document.querySelectorAll('#faq button').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                content.classList.toggle('hidden');
+                const icon = button.querySelector('i');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Book Preview Popup
+        function openBookPreview() {
+            document.getElementById('bookPreviewPopup').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookPreview(e) {
+            if (!e || e.target.id === 'bookPreviewPopup' || e.target.closest('.book-preview-close') || e.target.closest('.book-preview-done-btn')) {
+                document.getElementById('bookPreviewPopup').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Checkout Popup
+        function openCheckoutPopup(e) {
+            e.preventDefault();
+            document.getElementById('checkoutPopupOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckoutPopup() {
+            document.getElementById('checkoutPopupOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Attach popup to all buy buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('a[href="https://www.checkout-ds24.com/product/625471"]');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', openCheckoutPopup);
+            });
+
+            // Close popup when clicking outside content
+            document.getElementById('checkoutPopupOverlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeCheckoutPopup();
+                }
+            });
+
+            // Dynamic counter
+            const counters = document.querySelectorAll('.counter');
+            const randomCount = Math.floor(Math.random() * 100) + 100;
+            counters.forEach(counter => {
+                counter.textContent = `${randomCount} People Bought Today`;
+            });
+        });
+    </script>
+</body>
+  </html>
