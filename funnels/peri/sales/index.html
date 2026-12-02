@@ -4,6 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Perimenopause Performance System</title>
+
+    <!-- Preconnect & DNS prefetch for Digistore24 checkout -->
+    <link rel="preconnect" href="https://www.checkout-ds24.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.checkout-ds24.com">
+    <link rel="preconnect" href="https://www.digistore24-scripts.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.digistore24-scripts.com">
+
+    <!-- Preload the checkout script so it's fetched early, then used when the parser reaches it later -->
+    <link rel="preload" as="script" href="https://www.checkout-ds24.com/service/digistore.js">
+
+    <!-- Digistore24 Scripts (trusted badge, promo – keep as is) -->
+    <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
+    <script type="text/javascript">
+    digistorePromocode( { "product_id": 692610, "adjust_domain": true } );
+    </script>
+    <!-- End Digistore24 Scripts -->
+
     <style>
         body {
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -104,6 +121,46 @@
             border-radius: 6px;
             border: 1px solid #e5e7eb;
         }
+
+        /* Checkout Popup Styles */
+        .checkout-popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .checkout-popup-overlay.active {
+            display: flex;
+        }
+        .checkout-popup-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .checkout-popup-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #333;
+            z-index: 10;
+        }
     </style>
 </head>
 <body>
@@ -155,18 +212,46 @@
 
     </div>
 
-    <!-- Digistore24 promocode integration for checkout links -->
+    <!-- Digistore24 multi-step order form loader (placed exactly as in original to ensure proper initialization) -->
+    <script src="https://www.checkout-ds24.com/service/digistore.js"></script>
+
+    <!-- Checkout Popup Overlay – moved to the very end so the embed code remains unchanged -->
+    <div id="checkoutPopupOverlay" class="checkout-popup-overlay">
+        <div class="checkout-popup-content">
+            <button class="checkout-popup-close" onclick="closeCheckoutPopup()">&times;</button>
+            <!-- Begin of digistore multi-step order box code (unchanged) -->
+            <script src="https://www.checkout-ds24.com/service/digistore.js"></script>
+            <my-order-form product-id="692610" order-form-id="242195" base-url="https://www.checkout-ds24.com"></my-order-form>
+            <!-- End of digistore multi-step order box code -->
+        </div>
+    </div>
+
     <script>
+        // Checkout Popup
+        function openCheckoutPopup(e) {
+            e.preventDefault();
+            document.getElementById('checkoutPopupOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckoutPopup() {
+            document.getElementById('checkoutPopupOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Attach popup to all buy buttons
         document.addEventListener('DOMContentLoaded', function() {
-            var s = document.createElement('script');
-            s.src = 'https://www.digistore24-scripts.com/service/digistore.js';
-            s.defer = true;
-            s.onload = function() {
-                if (typeof digistorePromocode === 'function') {
-                    digistorePromocode({ product_id: 692610, adjust_domain: true });
+            const buttons = document.querySelectorAll('a[href="https://www.checkout-ds24.com/product/692610"]');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', openCheckoutPopup);
+            });
+
+            // Close popup when clicking outside content
+            document.getElementById('checkoutPopupOverlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeCheckoutPopup();
                 }
-            };
-            document.head.appendChild(s);
+            });
         });
     </script>
 
