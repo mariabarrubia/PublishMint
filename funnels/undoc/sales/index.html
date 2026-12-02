@@ -14,6 +14,12 @@
     <!-- Preload the checkout script so it's fetched early, then used when the parser reaches it later -->
     <link rel="preload" as="script" href="https://www.checkout-ds24.com/service/digistore.js">
     
+    <!-- Preconnect & DNS prefetch for Canva book preview (loaded in background later) -->
+    <link rel="preconnect" href="https://www.canva.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.canva.com">
+    <link rel="preconnect" href="https://media.canva.com" crossorigin>
+    <link rel="dns-prefetch" href="https://media.canva.com">
+    
     <!-- Digistore24 Scripts (trusted badge, promo – keep as is) -->
     <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
     <script type="text/javascript">
@@ -155,11 +161,9 @@
         .payment-logo-small:hover {
             filter: brightness(0.9);
         }
-
-        /* Book preview popup: kept "laid out" (not display:none) so the embed can preload
-           in the background after the page + checkout scripts have fully loaded. */
+        
         .book-preview-popup {
-            display: flex;
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
@@ -170,16 +174,10 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            visibility: hidden;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
         }
 
         .book-preview-popup.active {
-            visibility: visible;
-            opacity: 1;
-            pointer-events: auto;
+            display: flex;
         }
 
         .book-preview-content {
@@ -201,11 +199,41 @@
             position: relative;
             background: #f1f5f9;
             overflow-y: auto;
+            overflow-x: hidden;
+            padding: 12px;
             -webkit-overflow-scrolling: touch;
         }
 
         .book-preview-iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             border: 0;
+        }
+
+        .preview-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .preview-loading i {
+            font-size: 32px;
+            color: #2563eb;
         }
 
         .book-preview-footer {
@@ -240,25 +268,25 @@
             transform: scale(1.02);
         }
 
-        .book-preview-cta-btn {
-            background-color: #FF4500;
+        .book-preview-check-btn {
+            background: linear-gradient(135deg, #FF4500 0%, #ff6a2a 100%);
             color: white;
             font-weight: 700;
-            padding: 9px 24px;
+            padding: 8px 28px;
             border-radius: 40px;
-            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
             font-size: 14px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             box-shadow: 0 4px 6px rgba(255, 69, 0, 0.3);
-            transition: all 0.2s;
         }
 
-        .book-preview-cta-btn:hover {
-            background-color: #e03e00;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 8px rgba(255, 69, 0, 0.4);
+        .book-preview-check-btn:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 6px 10px rgba(255, 69, 0, 0.4);
         }
 
         .book-preview-close {
@@ -449,14 +477,15 @@
     <div id="bookPreviewPopup" class="book-preview-popup" onclick="closeBookPreview(event)">
         <div class="book-preview-content" onclick="event.stopPropagation()">
             <button class="book-preview-close" onclick="closeBookPreview()"><i class="fas fa-times text-gray-700"></i></button>
-            <div class="book-preview-iframe-wrapper" id="bookPreviewContainer">
-                <!-- Canva embed is injected in the background AFTER the page (and Digistore24 checkout) is fully loaded -->
+            <div class="book-preview-iframe-wrapper" id="bookPreviewIframeWrapper">
+                <div class="preview-loading" id="previewLoading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading preview…</p>
+                </div>
             </div>
             <div class="book-preview-footer">
                 <button class="book-preview-done-btn" onclick="closeBookPreview()"><i class="fas fa-check-circle"></i> Done</button>
-                <a href="https://www.checkout-ds24.com/product/625471" class="book-preview-cta-btn" onclick="closeBookPreview()">
-                    <i class="fas fa-lock"></i> Claim It All Now – $47 One-Time
-                </a>
+                <button class="book-preview-check-btn" onclick="checkAvailabilityFromPreview()"><i class="fas fa-bolt"></i> Check Availability</button>
             </div>
         </div>
     </div>
@@ -1001,43 +1030,45 @@
     </div>
 
     <script>
-        /* ------------------------------------------------------------------
-           BOOK PREVIEW — background preload (does NOT affect initial load)
-           The Canva embed is injected only after the window "load" event,
-           i.e. after the page AND the Digistore24 checkout scripts are
-           fully loaded. requestIdleCallback keeps it off the main thread.
-        ------------------------------------------------------------------ */
-        var bookPreviewInjected = false;
-
-        function injectBookPreview() {
-            if (bookPreviewInjected) return;
-            var container = document.getElementById('bookPreviewContainer');
-            if (!container) return;
-            bookPreviewInjected = true;
-
-            container.innerHTML =
-                '<div style="position: relative; width: 100%; height: 0; padding-top: 129.4118%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden; border-radius: 8px; will-change: transform;">' +
-                    '<iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;" src="https://www.canva.com/design/DAHcepeFx3E/FEa3dqIdutLUN86QWoCFjg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>' +
-                '</div>' +
-                '<a href="https://www.canva.com/design/DAHcepeFx3E/FEa3dqIdutLUN86QWoCFjg/view?utm_content=DAHcepeFx3E&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a>';
+        // Open the checkout popup directly from the book preview footer CTA
+        function checkAvailabilityFromPreview() {
+            document.getElementById('bookPreviewPopup').classList.remove('active');
+            document.getElementById('checkoutPopupOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
         }
 
-        function scheduleBookPreviewPreload() {
-            if ('requestIdleCallback' in window) {
-                requestIdleCallback(function () { injectBookPreview(); }, { timeout: 4000 });
-            } else {
-                setTimeout(injectBookPreview, 1500);
+        // Background preload of the Canva book preview (after page + checkout fully loaded)
+        (function preloadCanvaPreview() {
+            var canvaEmbedHTML = '<div style="position: relative; width: 100%; height: 0; padding-top: 129.4118%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden; border-radius: 8px; will-change: transform;">'
+                + '<iframe loading="eager" title="Book Preview" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;" src="https://www.canva.com/design/DAHcepeFx3E/FEa3dqIdutLUN86QWoCFjg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>'
+                + '</div>'
+                + '<a href="https://www.canva.com/design/DAHcepeFx3E/FEa3dqIdutLUN86QWoCFjg/view?utm_content=DAHcepeFx3E&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a>';
+
+            function injectCanva() {
+                var wrapper = document.getElementById('bookPreviewIframeWrapper');
+                if (!wrapper || wrapper.getAttribute('data-canva-loaded') === 'true') return;
+                wrapper.setAttribute('data-canva-loaded', 'true');
+                wrapper.innerHTML = canvaEmbedHTML;
             }
-        }
 
-        if (document.readyState === 'complete') {
-            setTimeout(scheduleBookPreviewPreload, 500);
-        } else {
-            window.addEventListener('load', function () {
-                // small delay so the Digistore24 scripts finish their own work first
-                setTimeout(scheduleBookPreviewPreload, 500);
-            });
-        }
+            function scheduleAfterLoad() {
+                // Wait a moment so the checkout form and page resources finish first,
+                // then inject while the browser is idle.
+                setTimeout(function () {
+                    if ('requestIdleCallback' in window) {
+                        requestIdleCallback(injectCanva, { timeout: 5000 });
+                    } else {
+                        injectCanva();
+                    }
+                }, 1500);
+            }
+
+            if (document.readyState === 'complete') {
+                scheduleAfterLoad();
+            } else {
+                window.addEventListener('load', scheduleAfterLoad, { once: true });
+            }
+        })();
 
         // FAQ toggle
         document.querySelectorAll('#faq button').forEach(button => {
@@ -1051,13 +1082,12 @@
 
         // Book Preview Popup
         function openBookPreview() {
-            injectBookPreview(); // fallback if the user clicks before background preload kicks in
             document.getElementById('bookPreviewPopup').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
         function closeBookPreview(e) {
-            if (!e || e.target.id === 'bookPreviewPopup' || e.target.closest('.book-preview-close') || e.target.closest('.book-preview-done-btn') || e.target.closest('.book-preview-cta-btn')) {
+            if (!e || e.target.id === 'bookPreviewPopup' || e.target.closest('.book-preview-close') || e.target.closest('.book-preview-done-btn')) {
                 document.getElementById('bookPreviewPopup').classList.remove('active');
                 document.body.style.overflow = '';
             }
