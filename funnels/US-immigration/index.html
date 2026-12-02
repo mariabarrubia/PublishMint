@@ -14,6 +14,12 @@
     <!-- Preload the checkout script so it's fetched early, then used when the parser reaches it later -->
     <link rel="preload" as="script" href="https://www.checkout-ds24.com/service/digistore.js">
     
+    <!-- Preconnect & DNS prefetch for Canva book preview (loaded in background later) -->
+    <link rel="preconnect" href="https://www.canva.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.canva.com">
+    <link rel="preconnect" href="https://media.canva.com" crossorigin>
+    <link rel="dns-prefetch" href="https://media.canva.com">
+    
     <!-- Digistore24 Scripts (trusted badge, promo – keep as is) -->
     <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
     <script type="text/javascript">
@@ -193,11 +199,41 @@
             position: relative;
             background: #f1f5f9;
             overflow-y: auto;
+            overflow-x: hidden;
+            padding: 12px;
             -webkit-overflow-scrolling: touch;
         }
 
         .book-preview-iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             border: 0;
+        }
+
+        .preview-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .preview-loading i {
+            font-size: 32px;
+            color: #2563eb;
         }
 
         .book-preview-footer {
@@ -208,6 +244,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
+            flex-wrap: wrap;
         }
 
         .book-preview-done-btn {
@@ -229,6 +266,27 @@
         .book-preview-done-btn:hover {
             background-color: #1d4ed8;
             transform: scale(1.02);
+        }
+
+        .book-preview-check-btn {
+            background: linear-gradient(135deg, #FF4500 0%, #ff6a2a 100%);
+            color: white;
+            font-weight: 700;
+            padding: 8px 28px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(255, 69, 0, 0.3);
+        }
+
+        .book-preview-check-btn:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 6px 10px rgba(255, 69, 0, 0.4);
         }
 
         .book-preview-close {
@@ -419,21 +477,15 @@
     <div id="bookPreviewPopup" class="book-preview-popup" onclick="closeBookPreview(event)">
         <div class="book-preview-content" onclick="event.stopPropagation()">
             <button class="book-preview-close" onclick="closeBookPreview()"><i class="fas fa-times text-gray-700"></i></button>
-            <div class="book-preview-iframe-wrapper">
-                <div style="position: relative; width: 100%; height: 0; padding-top: 129.4118%;
-                 padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
-                 border-radius: 8px; will-change: transform;">
-                  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-                    src="https://www.canva.com/design/DAHcepeFx3E/FEa3dqIdutLUN86QWoCFjg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-                  </iframe>
+            <div class="book-preview-iframe-wrapper" id="bookPreviewIframeWrapper">
+                <div class="preview-loading" id="previewLoading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading preview…</p>
                 </div>
-                <a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAHcepeFx3E&#x2F;FEa3dqIdutLUN86QWoCFjg&#x2F;view?utm_content=DAHcepeFx3E&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">Final 📃 paperback (1).PDF</a> by Artifind
             </div>
             <div class="book-preview-footer">
                 <button class="book-preview-done-btn" onclick="closeBookPreview()"><i class="fas fa-check-circle"></i> Done</button>
-                <a href="https://www.checkout-ds24.com/product/625471" class="cta-primary font-bold py-3 px-6 rounded-lg text-center inline-flex items-center gap-2 text-sm">
-                    <i class="fas fa-shopping-cart"></i> Buy Now – $47
-                </a>
+                <button class="book-preview-check-btn" onclick="checkAvailabilityFromPreview()"><i class="fas fa-bolt"></i> Check Availability</button>
             </div>
         </div>
     </div>
@@ -978,6 +1030,46 @@
     </div>
 
     <script>
+        // Open the checkout popup directly from the book preview footer CTA
+        function checkAvailabilityFromPreview() {
+            document.getElementById('bookPreviewPopup').classList.remove('active');
+            document.getElementById('checkoutPopupOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Background preload of the Canva book preview (after page + checkout fully loaded)
+        (function preloadCanvaPreview() {
+            var canvaEmbedHTML = '<div style="position: relative; width: 100%; height: 0; padding-top: 129.4118%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden; border-radius: 8px; will-change: transform;">'
+                + '<iframe loading="eager" title="Book Preview" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;" src="https://www.canva.com/design/DAHcepeFx3E/FEa3dqIdutLUN86QWoCFjg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>'
+                + '</div>'
+                + '<a href="https://www.canva.com/design/DAHcepeFx3E/FEa3dqIdutLUN86QWoCFjg/view?utm_content=DAHcepeFx3E&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a>';
+
+            function injectCanva() {
+                var wrapper = document.getElementById('bookPreviewIframeWrapper');
+                if (!wrapper || wrapper.getAttribute('data-canva-loaded') === 'true') return;
+                wrapper.setAttribute('data-canva-loaded', 'true');
+                wrapper.innerHTML = canvaEmbedHTML;
+            }
+
+            function scheduleAfterLoad() {
+                // Wait a moment so the checkout form and page resources finish first,
+                // then inject while the browser is idle.
+                setTimeout(function () {
+                    if ('requestIdleCallback' in window) {
+                        requestIdleCallback(injectCanva, { timeout: 5000 });
+                    } else {
+                        injectCanva();
+                    }
+                }, 1500);
+            }
+
+            if (document.readyState === 'complete') {
+                scheduleAfterLoad();
+            } else {
+                window.addEventListener('load', scheduleAfterLoad, { once: true });
+            }
+        })();
+
         // FAQ toggle
         document.querySelectorAll('#faq button').forEach(button => {
             button.addEventListener('click', () => {
@@ -1010,9 +1102,7 @@
 
         function closeCheckoutPopup() {
             document.getElementById('checkoutPopupOverlay').classList.remove('active');
-            if (!document.getElementById('bookPreviewPopup').classList.contains('active')) {
-                document.body.style.overflow = '';
-            }
+            document.body.style.overflow = '';
         }
 
         // Attach popup to all buy buttons
@@ -1038,4 +1128,4 @@
         });
     </script>
 </body>
-  </html>
+</html>
